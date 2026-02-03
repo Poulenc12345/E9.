@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Listening Exercise - Listening Comprehension</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4efe9 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 20px;
+            overflow-y: auto;
+        }
+        
+        .container {
+            max-width: 900px;
+            width: 100%;
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            margin: 20px auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 40px;
+        }
+        
+        .instructions {
+            color: #7f8c8d;
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+        
+        .audio-section {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            border: 1px solid #e9ecef;
+        }
+        
+        .audio-player {
+            width: 115%;
+            margin: 20px 0;
+            border-radius: 8px;
+            background-color: #f1f3f4;
+        }
+        
+        .audio-counter {
+            font-size: 14px;
+            color: #7f8c8d;
+            margin-top: 10px;
+        }
+        
+        .audio-warning {
+            color: #e74c3c;
+            font-size: 14px;
+            margin-top: 10px;
+            display: none;
+        }
+        
+        .question-container {
+            margin: 30px 0;
+            padding: 25px;
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            border: 1px solid #e9ecef;
+        }
+        
+        .question-container h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #3498db;
+            font-size: 24px;
+        }
+        
+        .question {
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px dashed #dee2e6;
+        }
+        
+        .question:last-of-type {
+            border-bottom: none;
+        }
+        
+        .question p {
+            margin-bottom: 15px;
+            font-size: 17px;
+            line-height: 1.5;
+        }
+        
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .option {
+            padding: 12px 15px;
+            background-color: white;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 16px;
+        }
+        
+        .option:hover {
+            background-color: #f1f3f4;
+            transform: translateY(-2px);
+        }
+        
+        .option.selected {
+            border-color: #3498db;
+            background-color: #e3f2fd;
+        }
+        
+        .option.correct {
+            border-color: #27ae60;
+            background-color: #d4edda;
+        }
+        
+        .option.incorrect {
+            border-color: #e74c3c;
+            background-color: #f8d7da;
+        }
+        
+        .correct-answer {
+            display: none;
+            padding: 12px 15px;
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            border-radius: 8px;
+            margin-top: 10px;
+            font-size: 16px;
+        }
+        
+        .conclusion {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #e3f2fd;
+            border-radius: 8px;
+            border-left: 4px solid #3498db;
+        }
+        
+        .conclusion p {
+            font-size: 18px;
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+        
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        button {
+            padding: 14px 28px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .check-btn {
+            background-color: #3498db;
+            color: white;
+        }
+        
+        .check-btn:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+        }
+        
+        .reset-btn {
+            background-color: #e74c3c;
+            color: white;
+        }
+        
+        .reset-btn:hover {
+            background-color: #c0392b;
+            transform: translateY(-2px);
+        }
+        
+        .feedback {
+            text-align: center;
+            font-weight: bold;
+            margin-top: 25px;
+            padding: 15px;
+            border-radius: 8px;
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .positive-feedback {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .negative-feedback {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .score-display {
+            text-align: center;
+            font-size: 20px;
+            margin-top: 20px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @media (max-width: 600px) {
+            .buttons {
+                flex-direction: column;
+            }
+            
+            body {
+                align-items: flex-start;
+                padding: 10px;
+            }
+            
+            .container {
+                padding: 20px;
+                margin: 10px auto;
+            }
+            
+            .question p {
+                font-size: 16px;
+            }
+            
+            .option {
+                font-size: 15px;
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Listening Comprehension</h1>
+            <p class="instructions">Listen to the audio and answer the comprehension questions below.</p>
+        </header>
+        
+        <div class="audio-section">
+            <h2>Audio: Effective Study Techniques</h2>
+            <audio id="audio-player" class="audio-player" controls>
+                <source src="cool.mp3" type="audio/mpeg">
+                Your browser does not support the audio element.
+            </audio>
+            <div class="audio-counter" id="play-counter">Number of listens: 0</div>
+            <div class="audio-warning" id="audio-warning">Note: The audio may not be loaded. Please check if the file exists in the Music/ folder.</div>
+        </div>
+
+        <div class="question-container">
+            <h2>PART ONE: The Problem with Passive Studying</h2>
+            
+            <div class="question" id="q1">
+                <p><strong>1. According to the audio, what is the truth about how most people study?</strong></p>
+                <div class="options">
+                    <div class="option" data-question="1" data-value="A">A) They study very effectively</div>
+                    <div class="option" data-question="1" data-value="B">B) They use advanced techniques</div>
+                    <div class="option" data-question="1" data-value="C">C) They just pretend they're studying</div>
+                </div>
+                <div class="correct-answer">Correct answer: C) They just pretend they're studying</div>
+            </div>
+            
+            <div class="question" id="q2">
+                <p><strong>2. How does your brain actually learn according to the text?</strong></p>
+                <div class="options">
+                    <div class="option" data-question="2" data-value="A">A) By doing, by getting involved</div>
+                    <div class="option" data-question="2" data-value="B">B) By looking at stuff repeatedly</div>
+                    <div class="option" data-question="2" data-value="C">C) By highlighting everything in sight</div>
+                </div>
+                <div class="correct-answer">Correct answer: A) By doing, by getting involved</div>
+            </div>
+            
+            <div class="question" id="q3">
+                <p><strong>3. What happens when you're only reading according to the audio?</strong></p>
+                <div class="options">
+                    <div class="option" data-question="3" data-value="A">A) Your brain is very active</div>
+                    <div class="option" data-question="3" data-value="B">B) Your brain's passive</div>
+                    <div class="option" data-question="3" data-value="C">C) You learn the fastest</div>
+                </div>
+                <div class="correct-answer">Correct answer: B) Your brain's passive</div>
+            </div>
+            
+            <div class="conclusion">
+                <p><strong>The main idea of this section is...</strong></p>
+                <div class="options">
+                    <div class="option" data-question="conclusion1" data-value="A">A) Real learning happens when you actively engage with material</div>
+                    <div class="option" data-question="conclusion1" data-value="B">B) Reading for hours is the best way to study</div>
+                    <div class="option" data-question="conclusion1" data-value="C">C) Your brain works best when passive</div>
+                </div>
+                <div class="correct-answer">Correct answer: A) Real learning happens when you actively engage with material</div>
+            </div>
+        </div>
+
+        <div class="question-container">
+            <h2>PART TWO: Active Learning Techniques</h2>
+            
+            <div class="question" id="q4">
+                <p><strong>4. What does the audio suggest you do after reading a paragraph?</strong></p>
+                <div class="options">
+                    <div class="option" data-question="4" data-value="A">A) Highlight the important parts</div>
+                    <div class="option" data-question="4" data-value="B">B) Read it again</div>
+                    <div class="option" data-question="4" data-value="C">C) Close the book and explain it like you're teaching a friend</div>
+                </div>
+                <div class="correct-answer">Correct answer: C) Close the book and explain it like you're teaching a friend</div>
+            </div>
+            
+            <div class="question" id="q5">
+                <p><strong>5. What is "active reading" according to the text?</strong></p>
+                <div class="options">
+                    <div class="option" data-question="5" data-value="A">A) Reading very fast</div>
+                    <div class="option" data-question="5" data-value="B">B) Thinking while you read</div>
+                    <div class="option" data-question="5" data-value="C">C) Reading out loud</div>
+                </div>
+                <div class="correct-answer">Correct answer: B) Thinking while you read</div>
+            </div>
+            
+            <div class="question" id="q6">
+                <p><strong>6. What example question does the text give for active reading?</strong></p>
+                <div class="options">
+                    <div class="option" data-question="6" data-value="A">A) "What exactly are my neurons doing when I learn to drive?"</div>
+                    <div class="option" data-question="6" data-value="B">B) "How many pages should I read today?"</div>
+                    <div class="option" data-question="6" data-value="C">C) "What is the definition of this word?"</div>
+                </div>
+                <div class="correct-answer">Correct answer: A) "What exactly are my neurons doing when I learn to drive?"</div>
+            </div>
+            
+            <div class="conclusion">
+                <p><strong>Active learning works because...</strong></p>
+                <div class="options">
+                    <div class="option" data-question="conclusion2" data-value="A">A) It takes less time than passive reading</div>
+                    <div class="option" data-question="conclusion2" data-value="B">B) It forces your brain to process and understand information</div>
+                    <div class="option" data-question="conclusion2" data-value="C">C) It doesn't require any effort</div>
+                </div>
+                <div class="correct-answer">Correct answer: B) It forces your brain to process and understand information</div>
+            </div>
+        </div>
+
+        <div class="question-container">
+            <h2>PART THREE: Advanced Study Methods</h2>
+            
+            <div class="question" id="q7">
+                <p><strong>7. Where does information go if you cram the night before a test?</strong></p>
+                <div class="options">
+                    <div class="option" data-question="7" data-value="A">A) Straight to short-term memory</div>
+                    <div class="option" data-question="7" data-value="B">B) Into long-term memory</div>
+                    <div class="option" data-question="7" data-value="C">C) It's forgotten immediately</div>
+                </div>
+                <div class="correct-answer">Correct answer: A) Straight to short-term memory</div>
+            </div>
+            
+            <div class="question" id="q8">
+                <p><strong>8. What is the "Fineman technique" mentioned in the audio?</strong></p>
+                <div class="options">
+                    <div class="option" data-question="8" data-value="A">A) Studying for 25 minutes then taking a break</div>
+                    <div class="option" data-question="8" data-value="B">B) Highlighting everything in sight</div>
+                    <div class="option" data-question="8" data-value="C">C) Explaining something like you're talking to a 10-year-old</div>
+                </div>
+                <div class="correct-answer">Correct answer: C) Explaining something like you're talking to a 10-year-old</div>
+            </div>
+            
+            <div class="question" id="q9">
+                <p><strong>9. How long does your brain stay sharp according to the audio?</strong></p>
+                <div class="options">
+                    <div class="option" data-question="9" data-value="A">A) About 60-90 minutes</div>
+                    <div class="option" data-question="9" data-value="B">B) About 10-20 minutes</div>
+                    <div class="option" data-question="9" data-value="C">C) About 25 to 45 minutes</div>
+                </div>
+                <div class="correct-answer">Correct answer: C) About 25 to 45 minutes</div>
+            </div>
+            
+            <div class="conclusion">
+                <p><strong>The final recommendation from the audio is...</strong></p>
+                <div class="options">
+                    <div class="option" data-question="conclusion3" data-value="A">A) Study as many hours as possible</div>
+                    <div class="option" data-question="conclusion3" data-value="B">B) Focus on quality, not hours</div>
+                    <div class="option" data-question="conclusion3" data-value="C">C) Cramming is effective if done right</div>
+                </div>
+                <div class="correct-answer">Correct answer: B) Focus on quality, not hours</div>
+            </div>
+        </div>
+        
+        <div class="buttons">
+            <button class="check-btn" onclick="checkAnswers()">Check Answers</button>
+            <button class="reset-btn" onclick="resetExercise()">Reset</button>
+        </div>
+        
+        <div id="score" class="score-display"></div>
+        <div id="feedback" class="feedback"></div>
+    </div>
+
+    <script>
+        // Correct answers for each question - EXACTLY as specified
+        const correctAnswers = {
+            "1": "C",
+            "2": "A",
+            "3": "B",
+            "conclusion1": "A",
+            "4": "C",
+            "5": "B",
+            "6": "A",
+            "conclusion2": "B",
+            "7": "A",
+            "8": "C",
+            "9": "C",
+            "conclusion3": "B"
+        };
+        
+        let playCount = 0;
+        let answersChecked = false;
+        let userAnswers = {};
+        
+        // Initialize audio player
+        const audioPlayer = document.getElementById('audio-player');
+        const playCounter = document.getElementById('play-counter');
+        const audioWarning = document.getElementById('audio-warning');
+        
+        // Check if audio is loaded
+        audioPlayer.addEventListener('error', function() {
+            audioWarning.style.display = 'block';
+        });
+        
+        // Hide warning if audio loads successfully
+        audioPlayer.addEventListener('loadeddata', function() {
+            audioWarning.style.display = 'none';
+        });
+        
+        // Count number of listens
+        audioPlayer.addEventListener('play', function() {
+            playCount++;
+            playCounter.textContent = `Number of listens: ${playCount}`;
+        });
+        
+        // Add click event to all options
+        document.querySelectorAll('.option').forEach(option => {
+            option.addEventListener('click', function() {
+                if (answersChecked) return;
+                
+                const questionId = this.getAttribute('data-question');
+                
+                // Remove selected class from all options in this question
+                const allOptionsInQuestion = document.querySelectorAll(`.option[data-question="${questionId}"]`);
+                allOptionsInQuestion.forEach(opt => {
+                    opt.classList.remove('selected');
+                });
+                
+                // Add selected class to clicked option
+                this.classList.add('selected');
+                
+                // Store user answer
+                userAnswers[questionId] = this.getAttribute('data-value');
+            });
+        });
+        
+        function checkAnswers() {
+            let score = 0;
+            const totalQuestions = Object.keys(correctAnswers).length;
+            let allAnswered = true;
+            
+            // Reset visual feedback
+            document.querySelectorAll('.option').forEach(option => {
+                option.classList.remove('correct', 'incorrect');
+            });
+            
+            document.querySelectorAll('.correct-answer').forEach(correctAnswer => {
+                correctAnswer.style.display = 'none';
+            });
+            
+            // Check each question
+            for (const questionId in correctAnswers) {
+                const userAnswer = userAnswers[questionId];
+                const correctAnswer = correctAnswers[questionId];
+                
+                if (!userAnswer) {
+                    allAnswered = false;
+                    continue;
+                }
+                
+                // Get all options for this question
+                const options = document.querySelectorAll(`.option[data-question="${questionId}"]`);
+                
+                // Show correct answer
+                const questionElement = document.querySelector(`.option[data-question="${questionId}"][data-value="${correctAnswer}"]`).closest('.question, .conclusion');
+                const correctAnswerElement = questionElement.querySelector('.correct-answer');
+                correctAnswerElement.style.display = 'block';
+                
+                // Mark correct and incorrect answers
+                options.forEach(option => {
+                    const optionValue = option.getAttribute('data-value');
+                    
+                    if (optionValue === correctAnswer) {
+                        option.classList.add('correct');
+                    } else if (optionValue === userAnswer && userAnswer !== correctAnswer) {
+                        option.classList.add('incorrect');
+                    }
+                });
+                
+                // Update score if correct
+                if (userAnswer === correctAnswer) {
+                    score++;
+                }
+            }
+            
+            if (!allAnswered) {
+                document.getElementById("feedback").innerHTML = "<div class='negative-feedback'>Please answer all questions before checking.</div>";
+                document.getElementById("feedback").style.display = "block";
+                return;
+            }
+            
+            answersChecked = true;
+            const percentage = (score / totalQuestions) * 100;
+            
+            // Display score
+            document.getElementById("score").textContent = `Score: ${score}/${totalQuestions} (${Math.round(percentage)}%)`;
+            
+            // Display feedback
+            if (percentage === 100) {
+                document.getElementById("feedback").innerHTML = "<div class='positive-feedback'>Excellent! Perfect score! You answered all questions correctly.</div>";
+            } else if (percentage >= 70) {
+                document.getElementById("feedback").innerHTML = `<div class='positive-feedback'>Good job! You correctly answered ${score} out of ${totalQuestions} questions.</div>`;
+            } else {
+                document.getElementById("feedback").innerHTML = `<div class='negative-feedback'>You correctly answered ${score} out of ${totalQuestions} questions. Review the correct answers and try again!</div>`;
+            }
+            
+            document.getElementById("feedback").style.display = "block";
+            
+            // Scroll to results
+            document.getElementById("feedback").scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        function resetExercise() {
+            // Reset all selections
+            document.querySelectorAll('.option').forEach(option => {
+                option.classList.remove('selected', 'correct', 'incorrect');
+            });
+            
+            // Hide all correct answers
+            document.querySelectorAll('.correct-answer').forEach(correctAnswer => {
+                correctAnswer.style.display = 'none';
+            });
+            
+            // Clear user answers
+            userAnswers = {};
+            
+            // Hide feedback and score
+            document.getElementById("feedback").style.display = "none";
+            document.getElementById("score").textContent = "";
+            
+            // Reset listen counter
+            playCount = 0;
+            playCounter.textContent = `Number of listens: ${playCount}`;
+            
+            // Reset audio to beginning
+            audioPlayer.pause();
+            audioPlayer.currentTime = 0;
+            
+            answersChecked = false;
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        // Scroll slightly down on load so everything is visible
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                window.scrollTo(0, 0);
+            }, 100);
+        });
+    </script>
+</body>
+</html>
